@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Names</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh; /* full screen height */
+      margin: 0;
+      background-color: #f9f9f9;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .animal-image {
+      width: 100px;
+      height: 100px;
+      
+      margin: 10px;
+      border-radius: 50%; /* round shape */
+      object-fit: cover; /* ensures proper fit */
+    }
+
+    .g{
+        border: 20px solid green;
+    }
+
+    .l{
+      border: 20px solid red;
+    }
+  </style>
+</head>
+<body>
+  <h2>Tiger</h2>
+  <img 
+    src="https://mettl.com/uploads/482135/8e9c5fe8-bd43-4a4d-9776-839b3a6abff6.jpg" 
+    id="tiger-image" 
+    class="animal-image" 
+    alt="Tiger"
+  >
+
+  <h2>Lion</h2>
+  <img 
+    src="https://mettl.com/uploads/482135/6c4199e6-6e74-4af6-bc74-306c3aba036d.jpg" 
+    id="lion-image" 
+    class="animal-image" 
+    alt="Lion"
+  >
+
+  <script>
+
+    let tigerImage = document.getElementById('tiger-image');
+    tigerImage.addEventListener('click',()=>{
+      tigerImage.classList.toggle('l');
+    })
+  
+    let lionImage = document.getElementById('lion-image');
+    lionImage.addEventListener('click',()=>{
+      lionImage.classList.toggle('g');
+    })
+  </script>
+</body>
+</html>

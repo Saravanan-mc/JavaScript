@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+</head>
+
+<body>
+
+    <h1>EVENTS</h1>
+    <br>
+
+    <button onclick="showMessage()">Click Me</button>
+
+    <p onmouseover="changeText()">Move mouse here</p>
+
+    <input onkeydown="keyPress()">
+
+    <br>
+
+    <input id="name" oninput="showText()">
+    <p id="output"></p>
+
+    <button id="btn">Click</button>
+
+
+</body>
+
+<script>
+
+    function showMessage() {
+        alert("Button Clicked!");
+    }
+
+    function changeText() {
+        console.log("ON Mouse");
+    }
+
+    function keyPress() {
+        console.log("Key Pressed");
+    }
+
+    function showText() {
+        const value = document.getElementById("name").value;
+        document.getElementById("output").innerText = value;
+    }
+
+
+    document.getElementById("btn").addEventListener("click",()=>{
+        alert("Button Clicked");
+    })
+
+
+</script>
+
+</html>

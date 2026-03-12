@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+}
+
+.calculator{
+    border:1px solid black;
+    padding:20px;
+    width:225px;
+}
+
+input{
+    width:100%;
+    height:40px;
+    margin-bottom:10px;
+    font-size:20px;
+    text-align:right;
+}
+
+button{
+    width:48px;
+    height:40px;
+    margin:2px;
+    font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display" readonly>
+
+<div>
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('/')">/</button>
+</div>
+
+<div>
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('*')">*</button>
+</div>
+
+<div>
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('-')">-</button>
+</div>
+
+<div>
+<button onclick="press('0')">0</button>
+<button onclick="calculate()">=</button>
+<button onclick="clearDisplay()">C</button>
+<button onclick="press('+')">+</button>
+</div>
+
+</div>
+
+<script>
+
+const display = document.getElementById("display");
+
+function press(value){
+    display.value += value;
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }catch{
+        display.value = "Error";
+    }
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+document.addEventListener("keydown", (event)=>{
+
+    const key = event.key;
+
+    if(!isNaN(key) || "+-*/.".includes(key)){
+        display.value += key;
+    }
+
+    if(key === "Enter"){
+        calculate();
+    }
+
+    if(key === "Backspace"){
+        display.value = display.value.slice(0,-1);
+    }
+
+    if(key === "Escape"){
+        clearDisplay();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
